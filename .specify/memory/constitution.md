@@ -1,50 +1,89 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report (temporary; remove before commit)
+- Version change: (unversioned template) -> 1.0.0
+- Modified principles: none renamed; all template placeholders replaced
+- Added principles: I. Privacy First, II. Fictional Data Only, III. Test-First,
+  IV. Auditability, V. Simplicity, VI. Clear, Deterministic Rules (6 principles instead of 5)
+- Added sections: Data & Compliance Constraints, Development Workflow & Quality Gates
+- Removed sections: none
+- Deferred TODOs: none
+-->
+# KYC Document Expiry Tracker Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Privacy First (NON-NEGOTIABLE)
+Full ID numbers MUST NOT be stored, logged, displayed, or exported. Every ID number MUST be
+masked so that only the last 4 characters are visible (e.g. `*****1234`) at the point of
+ingestion, before it reaches storage, logs, UI, or test output. Masking MUST be covered by
+automated tests.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+Rationale: KYC identifiers are sensitive; the safest copy is the one never kept.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### II. Fictional Data Only (NON-NEGOTIABLE)
+No real customer data may exist anywhere in the repository, including fixtures, seeds, tests,
+docs, screenshots, and commit history. All sample data MUST be clearly fictional.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+Rationale: Removing real data from git history is costly and incomplete; prevention is the only
+reliable control.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### III. Test-First
+Every feature MUST have automated tests written before or together with the code. All tests
+MUST pass before a change is merged. Failing or skipped tests MUST NOT be merged without a
+documented reason.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+Rationale: Expiry and masking logic are compliance-relevant; regressions must be caught
+automatically.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### IV. Auditability
+Every status change (e.g. a document flagged as expired) MUST be recorded in an audit log with
+a timestamp and a reason. Audit entries MUST be append-only and MUST NOT contain unmasked ID
+numbers.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+Rationale: Reviewers must be able to reconstruct why a document had a given status and when.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### V. Simplicity
+Build the smallest working solution. Dependencies MUST be kept minimal and each new one
+justified. Features not required by the current spec MUST NOT be built ahead of need (YAGNI).
+
+Rationale: Less code and fewer dependencies mean a smaller attack surface and easier review.
+
+### VI. Clear, Deterministic Rules
+Expiry status MUST be one of exactly three values, computed deterministically from the
+document's expiry date and a given reference date (never an implicit "now" inside the rule):
+- **Expired**: expiry date is before the reference date.
+- **Expiring soon**: expiry date is on or after the reference date and within 30 days of it
+  (inclusive of day 30).
+- **Valid**: expiry date is more than 30 days after the reference date.
+
+These rules MUST be documented alongside the code and covered by boundary-case tests
+(day 0, day 30, day 31, day before expiry).
+
+Rationale: Identical inputs must always yield identical statuses so results are explainable and
+testable.
+
+## Data & Compliance Constraints
+
+- Only masked ID values (last 4 characters visible) may cross any storage, logging, or display
+  boundary.
+- Sample and test data MUST be generated or hand-written as fictional.
+- Audit log entries MUST include: document reference, previous status, new status, timestamp,
+  and reason.
+
+## Development Workflow & Quality Gates
+
+- Tests MUST exist for each change and the full suite MUST pass before merge.
+- Reviews MUST check compliance with Principles I-VI, including a scan for unmasked IDs and
+  real-looking personal data.
+- Any added dependency or non-spec feature MUST be justified in the plan or PR description.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution supersedes other practices. Amendments require a documented change with
+rationale, an updated version, and a review of affected specs, plans, and tests. Versioning
+follows semantic versioning: MAJOR for removing or redefining principles, MINOR for adding
+principles or materially expanding guidance, PATCH for clarifications. Compliance is verified
+in every plan's Constitution Check and in code review; violations MUST be fixed or explicitly
+justified in the plan's complexity tracking.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-12-07 | **Last Amended**: 2026-12-07
