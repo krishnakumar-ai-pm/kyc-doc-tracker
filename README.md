@@ -7,6 +7,15 @@ expire, so renewals can be requested in time.
 **All data is fictional.** Document numbers are stored and shown masked: only
 the last 4 characters are visible (for example `*****4821`).
 
+## Quick start with uv
+
+With [uv](https://docs.astral.sh/uv/) installed, no manual setup is needed:
+
+```
+uv run --with pytest pytest
+uv run python -m kyc_tracker list --reference-date 2026-12-08
+```
+
 ## Setup
 
 Python 3.12 or newer. No runtime dependencies.
