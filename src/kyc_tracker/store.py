@@ -8,6 +8,7 @@ from pathlib import Path
 
 from .masking import mask
 from .models import DOCUMENT_TYPES, Customer, Document, parse_iso_date
+from .status import Status
 
 
 class DataError(Exception):
@@ -67,3 +68,28 @@ def load_customers(path) -> list[Customer]:
             documents.append(Document(document_id, doc_type, mask(str(number)), expiry))
         customers.append(Customer(customer_id, name, tuple(documents)))
     return customers
+
+
+def read_state(path) -> dict:
+    """Last evaluated status per document: ``{document_id: {status, reference_date}}``."""
+    path = Path(path)
+    if not path.exists():
+        return {}
+    try:
+        state = json.loads(path.read_text(encoding="utf-8"))
+        if not isinstance(state, dict):
+            raise ValueError
+        for record in state.values():
+            Status(record["status"])
+            record["reference_date"]
+    except (OSError, ValueError, KeyError, TypeError):
+        raise DataError(f"cannot read state file {path}") from None
+    return state
+
+
+def write_state(path, state: dict) -> None:
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
+    tmp.replace(path)

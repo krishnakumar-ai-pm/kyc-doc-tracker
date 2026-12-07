@@ -34,7 +34,7 @@ Object keyed by `document_id`: `{ "status": Status, "reference_date": date }`. H
 | previous_status | Status or null | Null for the first evaluation |
 | new_status | Status | |
 | reference_date | date | Reference date used |
-| reason | string | e.g. `Initial evaluation` or `Expiry in 25 days as of 2026-12-08` |
+| reason | string | `Initial evaluation` on first evaluation; otherwise `Expiry in N days as of <reference date>` for a document not yet expired, or `Expired N days ago as of <reference date>` for an expired one (`day` instead of `days` when N is 1; e.g. `Expiry in 25 days as of 2026-12-08`, `Expired 1 day ago as of 2026-12-09`) |
 
 ## Transitions
 - No state record → write initial entry (previous null).
