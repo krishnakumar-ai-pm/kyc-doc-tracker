@@ -19,9 +19,9 @@ description: "Task list for KYC Document Expiry Tracker"
 
 ## Phase 1: Setup
 
-- [ ] T001 Create the project skeleton from plan.md: `src/kyc_tracker/__init__.py`, `tests/unit/`, `tests/integration/`, `tests/cli/`, `data/`
-- [ ] T002 Create `pyproject.toml` (Python >=3.12, no runtime dependencies, `pytest` as dev dependency, `src` layout, pytest `pythonpath`/`testpaths` config, console entry `kyc-tracker`)
-- [ ] T003 [P] Add `.gitignore` entries for `.venv/`, `__pycache__/`, `.pytest_cache/`, `data/state.json`, `data/audit.jsonl`
+- [X] T001 Create the project skeleton from plan.md: `src/kyc_tracker/__init__.py`, `tests/unit/`, `tests/integration/`, `tests/cli/`, `data/`
+- [X] T002 Create `pyproject.toml` (Python >=3.12, no runtime dependencies, `pytest` as dev dependency, `src` layout, pytest `pythonpath`/`testpaths` config, console entry `kyc-tracker`)
+- [X] T003 [P] Add `.gitignore` entries for `.venv/`, `__pycache__/`, `.pytest_cache/`, `data/state.json`, `data/audit.jsonl`
 
 ---
 
@@ -29,15 +29,15 @@ description: "Task list for KYC Document Expiry Tracker"
 
 **Purpose**: The masking rule, status rule and data loading that every story depends on.
 
-- [ ] T004 [P] Write unit tests in `tests/unit/test_masking.py` for `mask()`: keeps last 4 characters, replaces the rest with `*`, fully masks values shorter than 4, idempotent on already-masked input (data-model.md `Document.number_masked`)
-- [ ] T005 [P] Write boundary tests in `tests/unit/test_status.py` for `classify(expiry, reference)`: day -1 → Expired, day 0 → Expiring Soon, day 30 → Expiring Soon, day 31 → Valid (data-model.md `Status` rule)
-- [ ] T006 [P] Implement `mask()` in `src/kyc_tracker/masking.py` (data-model.md `Document.number_masked`)
-- [ ] T007 [P] Implement the `Status` enum and the pure `classify(expiry, reference)` function with the rules documented in its docstring, no clock access, in `src/kyc_tracker/status.py` (data-model.md `Status`)
-- [ ] T008 [P] Implement `Customer` and `Document` dataclasses in `src/kyc_tracker/models.py` (data-model.md `Customer.customer_id`, `Customer.name`, `Customer.documents`, `Document.document_id`, `Document.type`, `Document.expiry_date`)
-- [ ] T009 Write loader tests in `tests/unit/test_store.py`: valid file loads and masks numbers; duplicate `Document.document_id`, unknown `Document.type`, non-ISO `Document.expiry_date`, or a customer with no `Customer.documents` raise a clear error naming the problem without echoing any unmasked number
-- [ ] T010 Implement `load_customers(path)` in `src/kyc_tracker/store.py`: validate per data-model.md (`Customer.documents`, `Document.document_id`, `Document.type`, `Document.expiry_date`), apply `mask()` to `Document.number_masked`
-- [ ] T011 Create the fictional dataset `data/customers.json`: about 10 obviously fictional customers and 15 documents with pre-masked numbers; include documents landing on day -1, 0, 30 and 31 relative to 2026-12-08, all three document types, and a customer with multiple documents; add a top-level `"fictional": true` marker
-- [ ] T012 [P] Add a test in `tests/unit/test_dataset.py` that `data/customers.json` is marked fictional, loads cleanly, and contains no value longer than 4 unmasked characters in `number_masked`
+- [X] T004 [P] Write unit tests in `tests/unit/test_masking.py` for `mask()`: keeps last 4 characters, replaces the rest with `*`, fully masks values shorter than 4, idempotent on already-masked input (data-model.md `Document.number_masked`)
+- [X] T005 [P] Write boundary tests in `tests/unit/test_status.py` for `classify(expiry, reference)`: day -1 → Expired, day 0 → Expiring Soon, day 30 → Expiring Soon, day 31 → Valid (data-model.md `Status` rule)
+- [X] T006 [P] Implement `mask()` in `src/kyc_tracker/masking.py` (data-model.md `Document.number_masked`)
+- [X] T007 [P] Implement the `Status` enum and the pure `classify(expiry, reference)` function with the rules documented in its docstring, no clock access, in `src/kyc_tracker/status.py` (data-model.md `Status`)
+- [X] T008 [P] Implement `Customer` and `Document` dataclasses in `src/kyc_tracker/models.py` (data-model.md `Customer.customer_id`, `Customer.name`, `Customer.documents`, `Document.document_id`, `Document.type`, `Document.expiry_date`)
+- [X] T009 Write loader tests in `tests/unit/test_store.py`: valid file loads and masks numbers; duplicate `Document.document_id`, unknown `Document.type`, non-ISO `Document.expiry_date`, or a customer with no `Customer.documents` raise a clear error naming the problem without echoing any unmasked number
+- [X] T010 Implement `load_customers(path)` in `src/kyc_tracker/store.py`: validate per data-model.md (`Customer.documents`, `Document.document_id`, `Document.type`, `Document.expiry_date`), apply `mask()` to `Document.number_masked`
+- [X] T011 Create the fictional dataset `data/customers.json`: about 10 obviously fictional customers and 15 documents with pre-masked numbers; include documents landing on day -1, 0, 30 and 31 relative to 2026-12-08, all three document types, and a customer with multiple documents; add a top-level `"fictional": true` marker
+- [X] T012 [P] Add a test in `tests/unit/test_dataset.py` that `data/customers.json` is marked fictional, loads cleanly, and contains no value longer than 4 unmasked characters in `number_masked`
 
 **Checkpoint**: masking, classification and data loading work and pass tests.
 
@@ -51,13 +51,13 @@ description: "Task list for KYC Document Expiry Tracker"
 
 ### Tests for User Story 1
 
-- [ ] T013 [P] [US1] Write service tests in `tests/integration/test_service_list.py`: `evaluate()` returns one row per document with the correct status for the dataset at 2026-12-08, including the day 0/30/31 documents
-- [ ] T014 [P] [US1] Write CLI tests in `tests/cli/test_list.py`: output has customer, document id, type, masked number, expiry date, status columns; no full number appears; `--reference-date` defaults to today when omitted (clock patched); invalid date exits 2 with a message on stderr (contracts/cli.md `list`, Errors)
+- [X] T013 [P] [US1] Write service tests in `tests/integration/test_service_list.py`: `evaluate()` returns one row per document with the correct status for the dataset at 2026-12-08, including the day 0/30/31 documents
+- [X] T014 [P] [US1] Write CLI tests in `tests/cli/test_list.py`: output has customer, document id, type, masked number, expiry date, status columns; no full number appears; `--reference-date` defaults to today when omitted (clock patched); invalid date exits 2 with a message on stderr (contracts/cli.md `list`, Errors)
 
 ### Implementation for User Story 1
 
-- [ ] T015 [US1] Implement `evaluate(customers, reference_date)` returning rows (customer, document, status) in `src/kyc_tracker/service.py` (no state or audit yet)
-- [ ] T016 [US1] Implement `src/kyc_tracker/cli.py` and `src/kyc_tracker/__main__.py` with argparse, global options `--reference-date --data --state --audit`, the `list` command table output, and error handling (exit 2, stderr) per contracts/cli.md
+- [X] T015 [US1] Implement `evaluate(customers, reference_date)` returning rows (customer, document, status) in `src/kyc_tracker/service.py` (no state or audit yet)
+- [X] T016 [US1] Implement `src/kyc_tracker/cli.py` and `src/kyc_tracker/__main__.py` with argparse, global options `--reference-date --data --state --audit`, the `list` command table output, and error handling (exit 2, stderr) per contracts/cli.md
 
 **Checkpoint**: `list` works end to end; MVP deliverable.
 
