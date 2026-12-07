@@ -8,6 +8,12 @@
 
 **Input**: User description: "Build a KYC Document Expiry Tracker for a bank's KYC operations team. Analysts need to see which customers' identity documents (passport, driving licence, national ID) are expired or about to expire, so they can request renewals before the customer's account falls out of KYC compliance. For each document, the tracker classifies status as Expired, Expiring Soon (within 30 days) or Valid, based on a given reference date. Analysts can list all documents, filter by status, and see a summary count per status. Document numbers are always shown masked (last 4 characters only). Every status change is recorded in an audit log with timestamp and reason. Uses a small set of fictional customers and documents."
 
+## Clarifications
+
+### Session 2026-12-08
+
+- Q: When the analyst picks a new reference date, which earlier status should the audit log compare each document against? → A: The status from the most recent evaluation, kept between evaluations; log only differences, plus an "initial" entry on a document's first evaluation.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - See every document with its expiry status (Priority: P1)
@@ -64,7 +70,8 @@ When a document's status changes (e.g. Valid becomes Expiring Soon after the ref
 
 - Expiry date equals the reference date: Expiring Soon (not Expired).
 - Expiry date is exactly 30 days after the reference date: Expiring Soon; 31 days: Valid; the day before the reference date: Expired.
-- Initial first evaluation of a document (no previous status): recorded as an initial status entry with reason indicating first evaluation.
+- First evaluation of a document (no previous status): recorded as an initial-status entry with reason indicating first evaluation.
+- Re-evaluating at the same reference date, or at a different date that yields the same statuses, adds no audit entries.
 - Document number shorter than 4 characters: masked safely without revealing more than the available characters (fully masked if shorter than 4).
 - Customer holding multiple documents of different types, each classified independently.
 - Invalid or missing reference date or expiry date: rejected with a clear message, no status assigned.
@@ -80,7 +87,7 @@ When a document's status changes (e.g. Valid becomes Expiring Soon after the ref
 - **FR-005**: Analysts MUST be able to filter the list by a single status.
 - **FR-006**: Analysts MUST be able to see a summary count per status for the chosen reference date.
 - **FR-007**: System MUST show document numbers masked so only the last 4 characters are visible, everywhere (lists, summaries, audit log, errors, test output); full numbers MUST NOT be stored, logged or displayed.
-- **FR-008**: System MUST record every status change in an append-only audit log containing document reference, previous status, new status, timestamp and reason.
+- **FR-008**: System MUST compare each document's newly computed status with its status from the most recent evaluation (retained between evaluations) and, when they differ, record the change in an append-only audit log containing document reference, previous status, new status, timestamp and reason. A document's first evaluation MUST be logged as an initial-status entry; re-evaluating with unchanged status MUST NOT add entries.
 - **FR-009**: Analysts MUST be able to view the audit log.
 - **FR-010**: System MUST reject invalid dates with a clear message rather than guessing a status.
 - **FR-011**: All sample data MUST be clearly fictional.
