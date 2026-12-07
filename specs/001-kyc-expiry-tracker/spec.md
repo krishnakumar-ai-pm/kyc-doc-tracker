@@ -74,7 +74,7 @@ When a document's status changes (e.g. Valid becomes Expiring Soon after the ref
 - Re-evaluating at the same reference date, or at a different date that yields the same statuses, adds no audit entries.
 - Document number shorter than 4 characters: masked safely without revealing more than the available characters (fully masked if shorter than 4).
 - Customer holding multiple documents of different types, each classified independently.
-- Invalid or missing reference date or expiry date: rejected with a clear message, no status assigned.
+- Invalid reference date or expiry date: rejected with a clear message, no status assigned. An omitted reference date is not an error: it defaults to today, resolved at the command line and passed in explicitly.
 
 ## Requirements *(mandatory)*
 
@@ -82,7 +82,7 @@ When a document's status changes (e.g. Valid becomes Expiring Soon after the ref
 
 - **FR-001**: System MUST hold a small fictional set of customers, each with one or more identity documents of type passport, driving licence or national ID.
 - **FR-002**: System MUST classify each document as exactly one of Expired (expiry before reference date), Expiring Soon (expiry on or after the reference date and within 30 days, inclusive of day 30) or Valid (more than 30 days after).
-- **FR-003**: System MUST compute status solely from the document's expiry date and an explicitly supplied reference date, never an implicit current date.
+- **FR-003**: System MUST compute status solely from the document's expiry date and an explicitly supplied reference date, never an implicit current date. When the analyst supplies no reference date, today's date is resolved once at the command-line edge and passed in explicitly; the classification rule itself never reads the clock.
 - **FR-004**: Analysts MUST be able to list all documents with customer, type, masked number, expiry date and status.
 - **FR-005**: Analysts MUST be able to filter the list by a single status.
 - **FR-006**: Analysts MUST be able to see a summary count per status for the chosen reference date.

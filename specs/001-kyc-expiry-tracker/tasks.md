@@ -33,9 +33,9 @@ description: "Task list for KYC Document Expiry Tracker"
 - [ ] T005 [P] Write boundary tests in `tests/unit/test_status.py` for `classify(expiry, reference)`: day -1 → Expired, day 0 → Expiring Soon, day 30 → Expiring Soon, day 31 → Valid (data-model.md `Status` rule)
 - [ ] T006 [P] Implement `mask()` in `src/kyc_tracker/masking.py` (data-model.md `Document.number_masked`)
 - [ ] T007 [P] Implement the `Status` enum and the pure `classify(expiry, reference)` function with the rules documented in its docstring, no clock access, in `src/kyc_tracker/status.py` (data-model.md `Status`)
-- [ ] T008 [P] Implement `Customer` and `Document` dataclasses in `src/kyc_tracker/models.py` (data-model.md `Customer.customer_id`, `Document.document_id`, `Document.type`, `Document.expiry_date`)
-- [ ] T009 Write loader tests in `tests/unit/test_store.py`: valid file loads and masks numbers; duplicate `Document.document_id`, unknown `Document.type`, or non-ISO `Document.expiry_date` raise a clear error naming the problem without echoing any unmasked number
-- [ ] T010 Implement `load_customers(path)` in `src/kyc_tracker/store.py`: validate per data-model.md (`Document.document_id`, `Document.type`, `Document.expiry_date`), apply `mask()` to `Document.number_masked`
+- [ ] T008 [P] Implement `Customer` and `Document` dataclasses in `src/kyc_tracker/models.py` (data-model.md `Customer.customer_id`, `Customer.name`, `Customer.documents`, `Document.document_id`, `Document.type`, `Document.expiry_date`)
+- [ ] T009 Write loader tests in `tests/unit/test_store.py`: valid file loads and masks numbers; duplicate `Document.document_id`, unknown `Document.type`, non-ISO `Document.expiry_date`, or a customer with no `Customer.documents` raise a clear error naming the problem without echoing any unmasked number
+- [ ] T010 Implement `load_customers(path)` in `src/kyc_tracker/store.py`: validate per data-model.md (`Customer.documents`, `Document.document_id`, `Document.type`, `Document.expiry_date`), apply `mask()` to `Document.number_masked`
 - [ ] T011 Create the fictional dataset `data/customers.json`: about 10 obviously fictional customers and 15 documents with pre-masked numbers; include documents landing on day -1, 0, 30 and 31 relative to 2026-12-08, all three document types, and a customer with multiple documents; add a top-level `"fictional": true` marker
 - [ ] T012 [P] Add a test in `tests/unit/test_dataset.py` that `data/customers.json` is marked fictional, loads cleanly, and contains no value longer than 4 unmasked characters in `number_masked`
 
@@ -71,11 +71,11 @@ description: "Task list for KYC Document Expiry Tracker"
 
 ### Tests for User Story 2
 
-- [ ] T017 [P] [US2] Write tests in `tests/cli/test_filter_summary.py`: each `--status` value (`expired`, `expiring-soon`, `valid`) returns only matching rows; empty result prints `No documents match.`; `summary` prints three status counts plus Total and they sum correctly; invalid `--status` value exits 2 (contracts/cli.md `list`, `summary`)
+- [ ] T017 [P] [US2] Write tests in `tests/cli/test_filter_summary.py`: each `--status` value (`expired`, `expiring-soon`, `valid`) returns only matching rows; empty result prints `No documents match.`; `summary` prints three status counts plus Total and they sum correctly; invalid `--status` value exits 2; a filtered `list` still evaluates (and audits) all documents, not just the matching ones (contracts/cli.md `list`, `summary`)
 
 ### Implementation for User Story 2
 
-- [ ] T018 [US2] Add `--status` filter option and "No documents match." output to the `list` command in `src/kyc_tracker/cli.py`
+- [ ] T018 [US2] Add `--status` filter option and "No documents match." output to the `list` command in `src/kyc_tracker/cli.py`; the filter is applied only after all documents have been evaluated, so filtering never changes which documents are audited
 - [ ] T019 [US2] Add `summarise(rows)` to `src/kyc_tracker/service.py` and the `summary` command to `src/kyc_tracker/cli.py`
 
 **Checkpoint**: US1 and US2 both work independently.
@@ -90,15 +90,15 @@ description: "Task list for KYC Document Expiry Tracker"
 
 ### Tests for User Story 3
 
-- [ ] T020 [P] [US3] Write unit tests in `tests/unit/test_audit.py`: entries contain `timestamp`, `document_id`, `number_masked`, `previous_status`, `new_status`, `reference_date`, `reason` (data-model.md audit entry); file opened append-only; existing lines never rewritten; no unmasked number can be written
+- [ ] T020 [P] [US3] Write unit tests in `tests/unit/test_audit.py`: entries contain all of data-model.md `Audit entry.timestamp`, `Audit entry.document_id`, `Audit entry.number_masked`, `Audit entry.previous_status`, `Audit entry.new_status`, `Audit entry.reference_date`, `Audit entry.reason`; file opened append-only; existing lines never rewritten; no unmasked number can be written
 - [ ] T021 [P] [US3] Write integration tests in `tests/integration/test_audit_flow.py` with an injected clock: first run logs an initial entry per document (previous null); repeat run at the same date adds nothing; later reference date adds entries only for documents whose status changed, with correct previous/new status and reason; state file updated after the audit append
 - [ ] T022 [P] [US3] Write CLI tests in `tests/cli/test_audit_cmd.py`: `audit` prints entries in order with masked numbers only, prints `No audit entries.` when empty, and an invalid reference date leaves state and audit files unchanged (research.md D6)
 
 ### Implementation for User Story 3
 
-- [ ] T023 [P] [US3] Implement `append_entry()` and `read_entries()` for JSON Lines in `src/kyc_tracker/audit.py` (data-model.md audit entry fields)
-- [ ] T024 [P] [US3] Implement `read_state()` and `write_state()` for `data/state.json` in `src/kyc_tracker/store.py` (data-model.md State record)
-- [ ] T025 [US3] Extend `evaluate()` in `src/kyc_tracker/service.py` to diff against state, append audit entries (initial and change, with reason text per research.md D4), then write state; accept an injectable clock
+- [ ] T023 [P] [US3] Implement `append_entry()` and `read_entries()` for JSON Lines in `src/kyc_tracker/audit.py`, writing every field per data-model.md `Audit entry.timestamp`, `Audit entry.document_id`, `Audit entry.number_masked`, `Audit entry.previous_status` (nullable, null on first evaluation), `Audit entry.new_status`, `Audit entry.reference_date`, `Audit entry.reason`
+- [ ] T024 [P] [US3] Implement `read_state()` and `write_state()` for `data/state.json` in `src/kyc_tracker/store.py`, storing per document data-model.md `State record.status` and `State record.reference_date`
+- [ ] T025 [US3] Extend `evaluate()` in `src/kyc_tracker/service.py` to diff against state, append audit entries (initial and change), then write state; build `Audit entry.reason` per data-model.md: `Initial evaluation` for a first evaluation, otherwise `Expiry in N days as of <reference date>` (N negative if already expired); accept an injectable clock
 - [ ] T026 [US3] Add the read-only `audit` command to `src/kyc_tracker/cli.py` and make `list` and `summary` pass the state and audit paths to `evaluate()` (contracts/cli.md `audit`)
 
 **Checkpoint**: all three stories work independently.
