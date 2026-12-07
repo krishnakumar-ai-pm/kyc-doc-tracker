@@ -1,0 +1,41 @@
+{
+  "fictional": true,
+  "note": "All names and numbers are invented sample data. Document numbers are stored already masked.",
+  "customers": [
+    {"customer_id": "C001", "name": "Alice Exampleton", "documents": [
+      {"document_id": "D001", "type": "passport", "number_masked": "*****4821", "expiry_date": "2026-11-20"},
+      {"document_id": "D002", "type": "driving_licence", "number_masked": "******7733", "expiry_date": "2027-06-15"}
+    ]},
+    {"customer_id": "C002", "name": "Bob Samplewood", "documents": [
+      {"document_id": "D003", "type": "national_id", "number_masked": "****5590", "expiry_date": "2026-12-07"}
+    ]},
+    {"customer_id": "C003", "name": "Carol Fakename", "documents": [
+      {"document_id": "D004", "type": "passport", "number_masked": "*****1126", "expiry_date": "2026-12-08"}
+    ]},
+    {"customer_id": "C004", "name": "Dev Notreal", "documents": [
+      {"document_id": "D005", "type": "national_id", "number_masked": "****9042", "expiry_date": "2027-01-07"}
+    ]},
+    {"customer_id": "C005", "name": "Esha Mockdata", "documents": [
+      {"document_id": "D006", "type": "driving_licence", "number_masked": "*****3318", "expiry_date": "2027-01-08"}
+    ]},
+    {"customer_id": "C006", "name": "Farid Placeholder", "documents": [
+      {"document_id": "D007", "type": "passport", "number_masked": "*****6604", "expiry_date": "2026-12-20"},
+      {"document_id": "D008", "type": "national_id", "number_masked": "****2271", "expiry_date": "2028-03-01"}
+    ]},
+    {"customer_id": "C007", "name": "Gina Testcase", "documents": [
+      {"document_id": "D009", "type": "passport", "number_masked": "*****8815", "expiry_date": "2025-05-30"}
+    ]},
+    {"customer_id": "C008", "name": "Hugo Dummyson", "documents": [
+      {"document_id": "D010", "type": "driving_licence", "number_masked": "*****0457", "expiry_date": "2026-12-25"},
+      {"document_id": "D011", "type": "national_id", "number_masked": "****7769", "expiry_date": "2029-09-09"}
+    ]},
+    {"customer_id": "C009", "name": "Ines Sandboxe", "documents": [
+      {"document_id": "D012", "type": "passport", "number_masked": "*****3940", "expiry_date": "2030-01-01"}
+    ]},
+    {"customer_id": "C010", "name": "Jun Fictiv", "documents": [
+      {"document_id": "D013", "type": "driving_licence", "number_masked": "*****1582", "expiry_date": "2026-12-01"},
+      {"document_id": "D014", "type": "passport", "number_masked": "*****2086", "expiry_date": "2027-02-10"},
+      {"document_id": "D015", "type": "national_id", "number_masked": "****4413", "expiry_date": "2026-12-30"}
+    ]}
+  ]
+}

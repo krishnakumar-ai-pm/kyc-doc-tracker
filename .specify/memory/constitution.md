@@ -1,13 +1,3 @@
-<!--
-Sync Impact Report (temporary; remove before commit)
-- Version change: (unversioned template) -> 1.0.0
-- Modified principles: none renamed; all template placeholders replaced
-- Added principles: I. Privacy First, II. Fictional Data Only, III. Test-First,
-  IV. Auditability, V. Simplicity, VI. Clear, Deterministic Rules (6 principles instead of 5)
-- Added sections: Data & Compliance Constraints, Development Workflow & Quality Gates
-- Removed sections: none
-- Deferred TODOs: none
--->
 # KYC Document Expiry Tracker Constitution
 
 ## Core Principles
